@@ -46,7 +46,10 @@ committed (~10 MB). So every number and plot in [`FINDINGS.md`](experiments/FIND
 uv run python -m experiments.planb.eval_voicebank_v3 --analyze              # published model
 uv run python -m experiments.planb.eval_voicebank_v3 --analyze --model v3   # the older one
 
-# Finding #4: does the MOS track a denoiser's gain?
+# Findings #1, #2 and #4 of the published model, with confidence intervals (about a minute)
+uv run python -m experiments.planb.headline_ci
+
+# Finding #4 for the older v3 model
 uv run python -m experiments.planb.eval_enhancement_v3
 
 # every figure, from the committed data alone

@@ -14,7 +14,8 @@ Full experiment log: [`FINDINGS.md`](FINDINGS.md). Code: [`planb/`](planb/).
 > (BVCC/NISQA/SOMOS), so the foundation is human-anchored even though this fine-tune is not.
 > Controlled sweeps are n=6 clips from a single speaker (`p232`); see the CI table in
 > `results/planb/EVAL_COMPARE.md` (`eval_compare --from-jsonl --bootstrap`) for which deltas
-> actually survive — the noise gain does not.
+> actually survive there: reverb, bandwidth and clipping do, noise does not. On the VoiceBank-DEMAND test the
+> noise gain is small (+0.09 [0.02, 0.16]) and comes from one of two speakers (`planb/headline_ci.py`).
 
 **Published model:** `experiments/results/planb/ckpt_stage2_open/` — on the HF Hub at
 [claroche1/salmonn-sqa-planb-v3](https://huggingface.co/claroche1/salmonn-sqa-planb-v3).
@@ -142,10 +143,10 @@ RIRs/MUSAN/codec on LibriTTS — disjoint speakers). Scripts: `planb/eval_compar
 
 | # | Original finding | **published (open)** |
 |---|---|---|
-| 1 | MOS↔SNR ρ 0.37, lenient | ρ **0.46**; penalizes low SNR; names noise 98% (low SNR) |
+| 1 | MOS↔SNR ρ 0.37, lenient | ρ 0.46 (small gain, one of two speakers); penalizes low SNR |
 | 2 | Calibration ρ 0.40–0.49 (outlier); **5 values floored at 2.5** | ρ **0.65–0.71**; **63 distinct values** (1.90–4.89) |
 | 3 | reverb **−0.27**, bw −0.37, clip −0.48 | reverb **−0.80**, bw **−0.88**, clip −0.81, noise −0.93 |
-| 4 | Enhancement: MOS +0.03, ρ(gain,PESQ)≈0 | MOS gain **+1.05** (91% of files), ρ **+0.32** |
+| 4 | Enhancement: MOS +0.03, ρ(gain,PESQ)≈0 | MOS gain **+1.05** (91% of files); ρ +0.32 [−0.08, +0.65], not established |
 | 5 | Acquiescence — leading yes/no → always "YES" | emits calibrated discriminative scores; failure mode N/A |
 
 **Real reverberation** (held-out real RIRs): ρ(MOS, PESQ) **+0.63** — see below. The *rooms*

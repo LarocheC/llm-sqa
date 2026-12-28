@@ -32,11 +32,26 @@ parameters ("calibrate, then describe"):
 
 | # | Original | **published model** |
 |---|---|---|
-| 1 | MOS↔SNR ρ 0.37 | **ρ 0.46**; names noise 98% at low SNR |
+| 1 | MOS↔SNR ρ 0.37 | ρ 0.46: a small gain, seen in one of the two test speakers |
 | 2 | Proxy-calibration ρ 0.40–0.49; **5 distinct MOS values** | **ρ 0.65–0.71**; **63 distinct values** |
 | 3 | reverb −0.27, bandwidth −0.37, clipping −0.48 | reverb −0.80, **bandwidth −0.88**, clipping −0.81 |
-| 4 | Enhancement: MOS **+0.03**, ρ ≈ 0 | MOS gain **+1.05** (91% of files), ρ **+0.32** |
+| 4 | Enhancement: MOS **+0.03** | MOS gain **+1.05** (91% of files) |
 | 5 | Degenerate JSON under OOD input | **0/108 degenerate** |
+
+**How firm each row is** (95% intervals of the paired gain, resampling clips):
+
+- **Noise (row 1) is not a headline gain.** The original already heard noise. On the VoiceBank-DEMAND
+  test ρ rises by 0.09 [0.02, 0.16], but all of that comes from speaker p257 (+0.14 [0.04, 0.23]);
+  p232 shows none (0.00 [−0.10, 0.11]). On the controlled sweep the change is not significant
+  (ρ −0.90 → −0.93, a difference of −0.03 [−0.12, +0.04]).
+- **Proxy-calibration (row 2) holds** for all four metrics: +0.15 to +0.27, every interval above +0.08.
+  These metrics are also part of the training target.
+- **Reverb, bandwidth and clipping (row 3) hold** on the sweep, which has only 6 clips of one speaker.
+- **Enhancement (row 4):** the MOS now rises when a denoiser is applied (+1.02 more than the original
+  [0.75, 1.32], 33 files). Whether it rises *more* where PESQ does is not shown: ρ +0.32 [−0.08, +0.65].
+
+`uv run python -m experiments.planb.headline_ci` prints rows 1, 2 and 4;
+`eval_compare --from-jsonl --bootstrap` prints row 3.
 
 Real reverberation (held-out **measured** RIRs): ρ(MOS, PESQ) **+0.83** (vs +0.79 for the older
 model). The *rooms* are held out, not PESQ — PESQ is one of the three metrics in the training
@@ -215,9 +230,8 @@ Two consequences worth stating plainly:
 - **The controlled sweeps are small and single-speaker.** The degradation sweeps default to 6–8
   clips, all from VoiceBank-DEMAND speaker `p232` (`pick_ids` sorts speaker-first, so a small
   `--n-clips` draws from one speaker only). The whole VoiceBank eval has 2 speakers.
-- **Point estimates only.** Correlations are reported without confidence intervals or significance
-  tests, and training is single-seed. Deltas between models on n≈6 are not distinguishable from
-  noise as reported. Pass `--bootstrap` to the analyses to get CIs.
+- **One training seed.** The intervals above cover the choice of clips, not a retraining, and with 6 clips
+  (row 3) or 2 speakers (row 1) they are likely too narrow.
 - **Prompt/format confound in orig-vs-new comparisons.** The two models are evaluated under their
   own prompts, and unparseable original-model rows are dropped — so "0/108 vs 20/108 degenerate" is
   partly a format artifact and the correlations are not over identical clip sets.
