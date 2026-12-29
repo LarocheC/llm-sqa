@@ -95,9 +95,9 @@ def reverb_real_vs_synthetic():
     """Parse the two PESQ-referenced reverb tests out of the eval logs.
 
     This is the result that matters: v3 and open disagree about reverb *only because they
-    were calibrated on different reverb distributions*. Synthetic exp-decay reverb carries
-    an artificial direct path (high DRR at every RT60), which is exactly what v3's
-    RT60-only map is tuned for.
+    were calibrated on different reverb distributions*. Synthetic exp-decay reverb has weak
+    direct sound (low DRR) at every RT60: v3's RT60-only map can still rank it, while
+    open's map, which also uses DRR, labels all of it severe.
     """
     def parse(log):
         out = {}
@@ -115,7 +115,7 @@ def reverb_real_vs_synthetic():
         return
 
     groups = [
-        ("SYNTHETIC\n(our exp-decay generator:\nfixed artificial direct path)", synth),
+        ("SYNTHETIC\n(our exp-decay generator:\nweak direct sound at every RT60)", synth),
         ("SLR28 SIMULATED\n(image-method, varying DRR)\n— open TRAINED on these", sim),
         ("REAL MEASURED\n(RWCP / AIR / REVERB)\n— held out from BOTH", real),
     ]

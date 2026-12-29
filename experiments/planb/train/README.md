@@ -71,8 +71,8 @@ beyond 5 discrete values.
 Two corpus lineages exist. **`_open` is the published one** — it is what `run_open.sh`
 trains, what `build_hf_dataset.py` publishes, and what the released checkpoint and every
 headline number correspond to. The `_v3` lineage is the earlier model, kept for the
-v3-vs-open comparisons; it built its reverb axis on a synthetic RIR generator whose
-injected direct path inflated DRR (see `eval_realreverb.py`).
+v3-vs-open comparisons; its reverb labels follow RT60 almost alone, which suits the
+synthetic RIR sweep better than real rooms (see `eval_realreverb.py`).
 
 | run script | train corpus | val corpus | wav dir | status |
 |---|---|---|---|---|

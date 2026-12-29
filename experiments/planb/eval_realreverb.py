@@ -3,10 +3,11 @@ Real-reverb control: does the model's MOS track perceived quality on REAL room
 impulse responses, rather than the synthetic exponential-decay reverb the held-out
 sweep uses?
 
-This matters because `synth_reverb` injects an explicit direct path, so synthetic
-reverb has an artificially high DRR at every RT60. A model calibrated on real rooms
-(where DRR varies with mic distance) will under-penalize it. The degradation sweep
-therefore cannot tell "worse at reverb" apart from "calibrated to real rooms".
+This matters because `synth_reverb` has weak direct sound at every RT60 (DRR about
+-7 dB at 0.3 s, -13 dB at 1.2 s). A label map that also uses DRR, for real rooms where
+DRR varies with mic distance, puts all of it in the worst band and cannot rank it by
+RT60. The degradation sweep therefore cannot tell "worse at reverb" apart from
+"calibrated to real rooms".
 
 Method: convolve held-out clean speech with REAL RIRs that were *not* in the training
 bank, then correlate each model's MOS against PESQ.

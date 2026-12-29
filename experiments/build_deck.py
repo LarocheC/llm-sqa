@@ -256,8 +256,8 @@ SLIDES = [
  # 16 THE reverb finding (three distributions)
  {"title":"The reverb result: the benchmark was measuring an artefact",
   "body":[B("h3","Scored against PESQ — which knows nothing about either severity map"),
-          B("bullet","synth_reverb injects an explicit direct path → our synthetic reverb has an"),
-          B("sub","artificially HIGH DRR at every RT60. v3 keys on RT60 alone — exactly how that"),
+          B("bullet","Our synthetic reverb has weak direct sound at every RT60 (DRR −7 to −13 dB):"),
+          B("sub","open's map calls all of it severe. v3 keys on RT60 alone — exactly how that"),
           B("sub","sweep grades severity. So the sweep flattered v3 and penalized open."),
           B("good","On REAL measured rooms both models do well; open leads modestly (0.83 vs 0.79)."),
           B("warn","The big gap is on SLR28 SIMULATED RIRs — which open trained on. That is an"),

@@ -462,13 +462,19 @@ depending on *which kind of reverb* you test:
 
 | reverb type | v3 | **open** |
 |---|---|---|
-| **synthetic** exp-decay (our generator; fixed artificial direct path) | **+0.610** | +0.391 |
+| **synthetic** exp-decay (our generator; weak direct sound at every RT60) | **+0.610** | +0.391 |
 | **SLR28 simulated** (image-method, varying DRR) — *open trained on these* | +0.328 | **+0.632** |
 | **REAL measured** (RWCP / Aachen AIR / REVERB) — held out from **both** | +0.787 | **+0.827** |
 
-`synth_reverb` injects an explicit direct path, so synthetic reverb has an artificially **high DRR at
-every RT60**. v3, trained on uniformly-distant RIRs, keys almost entirely on RT60 — exactly how that
-sweep grades severity — so it scores well there and `open` does not.
+`synth_reverb` adds a unit direct path to an unscaled noise tail, so its direct sound is **weak at every
+RT60**: by this repo's own measure (`_drr_db`, 200 draws each) the DRR averages −7 dB at RT60 0.3 s and
+−13 dB at 1.2 s. `open`'s severity map puts anything below −3 dB in its worst band, so it gives every clip
+of this sweep the same label, whatever the RT60. v3, trained on uniformly-distant RIRs, keys almost
+entirely on RT60 — exactly how that sweep grades severity. That is the likely reason v3 scores well there
+and `open` does not; it follows from the label maps and was not tested by retraining.
+
+(An earlier version of this section said that synthetic reverb has an artificially *high* DRR. That was
+wrong; the scores are unchanged.)
 
 **On genuinely measured rooms the two models are close, and `open` leads only modestly (+0.83 vs
 +0.79).** The large gap is on SLR28's *simulated* RIRs, which `open` trained on — that comparison

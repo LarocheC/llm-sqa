@@ -169,13 +169,15 @@ knows nothing about either severity map:
 
 | reverb type | v3 | **open** |
 |---|---|---|
-| **synthetic** exp-decay (our generator; fixed artificial direct path) | **+0.610** | +0.391 |
+| **synthetic** exp-decay (our generator; weak direct sound at every RT60) | **+0.610** | +0.391 |
 | **SLR28 simulated** (image-method, varying DRR) — *open trained on these* | +0.328 | **+0.632** |
 | **REAL measured** (RWCP / Aachen AIR / REVERB) — held out from **both** | +0.787 | **+0.827** |
 
-`synth_reverb` injects an explicit direct path, so synthetic reverb has an artificially **high DRR at
-every RT60** — exactly the case v3's RT60-only map is tuned for. The held-out sweep was measuring that
-artefact, not the ability.
+`synth_reverb` adds a unit direct path to an unscaled noise tail, so its direct sound is **weak at every
+RT60** (DRR about −7 dB at 0.3 s, −13 dB at 1.2 s). `open`'s map puts all of that in its worst band, so it
+cannot rank the sweep's RT60s, while v3's RT60-only map can. The held-out sweep was probably measuring that
+difference between the label maps, not the ability. (This paragraph used to say the DRR was artificially
+*high*; that was wrong. The scores are unchanged.)
 
 On **genuinely measured rooms both models do well and `open` leads only modestly** (+0.83 vs +0.79).
 The large gap is on the *simulated* RIRs `open` trained on, so it partly reflects in-distribution
